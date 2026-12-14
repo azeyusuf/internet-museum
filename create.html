@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1a3a">
+  <title>Müze Oluştur | INTERNET MUSEUM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main class="create-museum">
+
+    <div class="create-heading">
+      <span>KENDİ DİJİTAL ALANIN</span>
+      <h1 id="formTitle">Müzeni oluştur.</h1>
+      <p>Her koleksiyon bir hikâyeyle başlar.</p>
+    </div>
+
+    <form id="museumForm" class="site-form">
+
+      <label for="museumTitle">Müze Adı</label>
+      <input type="text" id="museumTitle" placeholder="Anıların Dünyası" maxlength="60" required>
+
+      <label for="museumOwner">Müze Sahibinin Adı</label>
+      <input type="text" id="museumOwner" placeholder="Adın" maxlength="40" required>
+
+      <label for="museumText">Müze Açıklaması</label>
+      <textarea id="museumText" placeholder="Ziyaretçilere müzeni anlat..." maxlength="500" required></textarea>
+
+      <label for="museumCover">Kapak Fotoğrafı (isteğe bağlı)</label>
+      <input type="file" id="museumCover" accept="image/jpeg,image/png,image/webp">
+
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+      <div class="form-buttons">
+        <button type="submit" id="saveBtn">MÜZEMİ OLUŞTUR</button>
+        <button type="button" id="cancelEditBtn">VAZGEÇ</button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="common.js"></script>
+  <script src="create.js"></script>
+</body>
+</html>

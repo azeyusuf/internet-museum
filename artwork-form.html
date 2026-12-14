@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1a3a">
+  <title>Eser | INTERNET MUSEUM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main class="create-museum">
+
+    <div class="create-heading">
+      <span>ESER YÖNETİMİ</span>
+      <h1 id="formTitle">Yeni eser ekle.</h1>
+      <p id="formSubtitle"></p>
+    </div>
+
+    <form id="artworkForm" class="site-form">
+
+      <label for="artTitle">Eser Başlığı</label>
+      <input type="text" id="artTitle" placeholder="Gün Batımı" maxlength="80" required>
+
+      <label for="artCategory">Kategori</label>
+      <select id="artCategory" required>
+        <option value="">Kategori seç...</option>
+      </select>
+
+      <label for="artArtist">Sanatçı (isteğe bağlı)</label>
+      <input type="text" id="artArtist" placeholder="Sanatçının adı" maxlength="60">
+
+      <label for="artDate">Tarih veya Dönem (isteğe bağlı)</label>
+      <input type="text" id="artDate" placeholder="2024, 1890 veya Antik Dönem" maxlength="40">
+
+      <label for="artText">Açıklama</label>
+      <textarea id="artText" placeholder="Eser hakkında bilgi ver..." maxlength="600" required></textarea>
+
+      <label for="artImage">Eser Fotoğrafı</label>
+      <input type="file" id="artImage" accept="image/jpeg,image/png,image/webp">
+
+      <p id="storageInfo" class="storage-info"></p>
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+      <div class="form-buttons">
+        <button type="submit" id="saveBtn">ESERİ EKLE</button>
+        <button type="button" id="cancelEditBtn">VAZGEÇ</button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="common.js"></script>
+  <script src="artwork-form.js"></script>
+</body>
+</html>

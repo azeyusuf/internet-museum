@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1a3a">
+  <title>Veri ve Yedek | INTERNET MUSEUM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main class="page">
+
+    <h1 class="page-title">Veri ve Yedek</h1>
+    <p class="page-intro">
+      Müzelerin ve eserlerin şu anda bu bilgisayardaki tarayıcında saklanıyor.
+      Tarayıcı verilerini temizlersen hepsi silinir. Bu yüzden zaman zaman yedek al.
+    </p>
+
+    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+    <section class="tool-card">
+      <h2>Durum</h2>
+      <ul class="status-list">
+        <li>Müze sayısı: <strong id="statMuseums">-</strong></li>
+        <li>Eser sayısı: <strong id="statArtworks">-</strong></li>
+        <li>Kullanılan depolama: <strong id="statStorage">-</strong></li>
+        <li>Son yedek: <strong id="statBackup">-</strong></li>
+      </ul>
+    </section>
+
+    <section class="tool-card">
+      <h2>Yedek al</h2>
+      <p>Bütün müzeleri, eserleri ve fotoğrafları tek bir dosyaya kaydeder. Dosya bilgisayarının İndirilenler klasörüne iner.</p>
+      <button type="button" id="exportBtn">Yedeği İndir</button>
+    </section>
+
+    <section class="tool-card">
+      <h2>Yedekten geri yükle</h2>
+      <p class="warning">Dikkat: Geri yükleme, şu anki bütün verilerini silip yedekteki verilerle değiştirir.</p>
+      <input type="file" id="importFile" accept=".json,application/json" aria-label="Yedek dosyası seç">
+      <button type="button" id="importBtn">Geri Yükle</button>
+    </section>
+
+    <section class="tool-card">
+      <h2>Verileri kontrol et</h2>
+      <p>Bozuk kayıtları, müzesi silinmiş eserleri ve kayıp fotoğrafları arar.</p>
+      <button type="button" id="checkBtn">Kontrol Et</button>
+      <button type="button" id="repairBtn" hidden>Sorunları Düzelt</button>
+      <ul class="problem-list" id="problemList"></ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="common.js"></script>
+  <script src="backup.js"></script>
+</body>
+</html>

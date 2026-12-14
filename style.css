@@ -1,0 +1,1438 @@
+/* =========================================================
+   INTERNET MUSEUM - LACİVERT & ALTIN TEMA
+   Renkleri değiştirmek istersen sadece aşağıdaki
+   :root bölümünü değiştirmen yeterli.
+   ========================================================= */
+
+/* ===== 1. TEMİZLİK ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== 2. RENKLER ===== */
+:root {
+  --lacivert-koyu: #07132b;   /* en koyu: üst menü, alt bilgi, form alanı */
+  --lacivert: #0b1a3a;        /* ana arka plan */
+  --lacivert-orta: #122650;   /* kartlar */
+  --lacivert-acik: #1d3a73;   /* fotoğraf kutuları */
+  --altin: #d4af37;           /* ana altın rengi */
+  --altin-acik: #ecd27a;      /* üzerine gelince açılan altın */
+  --krem: #f3efe3;            /* ana yazı rengi */
+  --soluk: #aab4cc;           /* ikinci derece yazılar */
+  --cizgi: #2a4075;           /* ince kenarlıklar */
+  --altin-cizgi: rgba(212, 175, 55, 0.35);
+
+  color-scheme: dark;
+}
+
+html {
+  background: var(--lacivert);
+  scroll-behavior: smooth;
+}
+
+/* ===== 3. GENEL GÖRÜNÜM ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: var(--lacivert);
+  color: var(--krem);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--altin);
+  color: var(--lacivert);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--altin-acik);
+  outline-offset: 3px;
+}
+
+/* ===== 4. ÜST MENÜ ===== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: var(--lacivert-koyu);
+  border-bottom: 1px solid var(--altin-cizgi);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--altin);
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.menu a {
+  color: var(--krem);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.menu a:hover {
+  color: var(--altin);
+}
+
+/* ===== 5. KARŞILAMA ALANI ===== */
+.hero {
+  text-align: center;
+  padding: 110px 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 60%),
+    linear-gradient(180deg, var(--lacivert) 0%, var(--lacivert-orta) 100%);
+  border-bottom: 1px solid var(--altin-cizgi);
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  color: var(--krem);
+}
+
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--altin);
+  margin: 20px auto 0;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 24px auto 30px;
+  font-size: 1.1rem;
+  color: var(--soluk);
+}
+
+.btn {
+  background: var(--altin);
+  color: var(--lacivert);
+  border: none;
+  padding: 14px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  background: var(--altin-acik);
+  transform: translateY(-2px);
+}
+
+/* ===== 6. İÇERİK BÖLÜMLERİ ===== */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 32px;
+  scroll-margin-top: 60px;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--altin);
+  margin-bottom: 34px;
+}
+
+.about-text {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--soluk);
+}
+
+/* ===== 7. KARTLAR ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.collection,
+.card {
+  background: var(--lacivert-orta);
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.collection:hover,
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--altin);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.collection h3,
+.card h3 {
+  color: var(--krem);
+  margin-bottom: 4px;
+}
+
+.collection p,
+.card p {
+  color: var(--soluk);
+}
+
+.thumb {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lacivert-acik);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card .meta {
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--altin);
+  margin-bottom: 6px;
+}
+
+/* ===== 8. ALT BİLGİ ===== */
+.site-footer {
+  text-align: center;
+  padding: 28px;
+  background: var(--lacivert-koyu);
+  border-top: 1px solid var(--altin-cizgi);
+  color: var(--soluk);
+}
+
+/* ===== 9. MÜZE OLUŞTURMA ===== */
+[hidden] {
+  display: none !important;
+}
+
+.create-museum {
+  padding: 90px 7%;
+  background: var(--lacivert-koyu);
+  border-top: 1px solid var(--altin-cizgi);
+  scroll-margin-top: 60px;
+}
+
+.create-heading {
+  max-width: 650px;
+  margin: 0 auto 40px;
+}
+
+.create-heading span {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--altin);
+}
+
+.create-heading h2 {
+  font-size: 44px;
+  margin-top: 15px;
+  color: var(--krem);
+}
+
+.create-heading p {
+  color: var(--soluk);
+  margin-top: 12px;
+}
+
+/* --- Form --- */
+.site-form {
+  max-width: 650px;
+  margin: 0 auto;
+  display: grid;
+  gap: 13px;
+}
+
+.site-form label {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: var(--altin-acik);
+  margin-top: 12px;
+}
+
+.site-form input,
+.site-form textarea {
+  width: 100%;
+  padding: 15px;
+  background: var(--lacivert-orta);
+  color: var(--krem);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.site-form input::placeholder,
+.site-form textarea::placeholder {
+  color: #7b88a8;
+}
+
+.site-form input:focus,
+.site-form textarea:focus {
+  border-color: var(--altin);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.site-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.site-form input[type="file"]::file-selector-button {
+  background: var(--altin);
+  color: var(--lacivert);
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin-right: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-message {
+  min-height: 24px;
+  font-size: 0.95rem;
+}
+
+.form-message.error {
+  color: #ff8a80;
+}
+
+.form-message.success {
+  color: #7ddc9c;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.site-form button {
+  flex: 1;
+  min-width: 160px;
+  padding: 17px;
+  background: var(--altin);
+  color: var(--lacivert);
+  border: 2px solid var(--altin);
+  border-radius: 6px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.site-form button:hover {
+  background: var(--altin-acik);
+  border-color: var(--altin-acik);
+}
+
+.site-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.site-form #cancelEditBtn {
+  background: transparent;
+  color: var(--altin);
+}
+
+.site-form #cancelEditBtn:hover {
+  background: var(--altin);
+  border-color: var(--altin);
+  color: var(--lacivert);
+}
+
+/* --- Müze görünümü --- */
+#museumResult {
+  max-width: 900px;
+  margin: 45px auto 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  border: 2px dashed var(--cizgi);
+  border-radius: 12px;
+  color: var(--soluk);
+}
+
+.museum-view {
+  background: var(--lacivert-orta);
+  border: 1px solid var(--altin-cizgi);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.museum-banner {
+  position: relative;
+  height: 320px;
+  background: var(--lacivert-acik);
+}
+
+.museum-banner.no-cover {
+  background: linear-gradient(135deg, var(--lacivert-koyu), var(--lacivert-acik));
+}
+
+.museum-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.museum-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 19, 43, 0.9), rgba(7, 19, 43, 0.05));
+}
+
+.museum-banner-text {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  z-index: 1;
+}
+
+.museum-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--altin);
+}
+
+.museum-banner-text h2 {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  margin-top: 8px;
+  color: var(--krem);
+}
+
+.museum-owner {
+  margin-top: 6px;
+  color: var(--altin-acik);
+}
+
+.museum-body {
+  padding: 26px 28px 30px;
+}
+
+.museum-desc {
+  white-space: pre-line;
+  color: var(--krem);
+}
+
+.museum-date {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--soluk);
+}
+
+.museum-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.museum-actions button {
+  padding: 11px 20px;
+  background: transparent;
+  color: var(--altin);
+  border: 2px solid var(--altin);
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.museum-actions button:hover {
+  background: var(--altin);
+  color: var(--lacivert);
+}
+
+.museum-actions .danger {
+  color: #ff8a80;
+  border-color: #ff8a80;
+}
+
+.museum-actions .danger:hover {
+  background: #ff8a80;
+  color: var(--lacivert);
+}
+
+/* ===== 10. TELEFON UYUMU ===== */
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 20px;
+  }
+
+  .hero {
+    padding: 70px 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .section {
+    padding: 50px 18px;
+  }
+
+  .create-heading h2 {
+    font-size: 34px;
+  }
+
+  .museum-banner {
+    height: 240px;
+  }
+
+  .museum-banner-text h2 {
+    font-size: 1.7rem;
+  }
+}
+/* =========================================================
+   BÖLÜM 4 ve 5 EKLERİ
+   ========================================================= */
+
+/* --- Bağlantı olan butonlar ve kartlar --- */
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--altin);
+  border: 2px solid var(--altin);
+  padding: 12px 28px;
+}
+
+.btn-outline:hover {
+  background: var(--altin);
+  color: var(--lacivert);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+a.card,
+a.collection {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-sub {
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.grid .empty-state {
+  grid-column: 1 / -1;
+}
+
+.empty-state a {
+  color: var(--altin);
+}
+
+/* --- Arama çubuğu --- */
+.search-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.search-bar input,
+.search-bar select {
+  padding: 14px 16px;
+  background: var(--lacivert-orta);
+  color: var(--krem);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-bar input {
+  flex: 1 1 260px;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+  border-color: var(--altin);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.search-bar button {
+  padding: 14px 22px;
+  background: transparent;
+  color: var(--altin);
+  border: 2px solid var(--altin);
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-bar button:hover {
+  background: var(--altin);
+  color: var(--lacivert);
+}
+
+.result-info {
+  color: var(--soluk);
+  margin-bottom: 10px;
+}
+
+.subhead {
+  color: var(--krem);
+  margin: 34px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--altin-cizgi);
+}
+
+/* --- Form: açılır menü ve bilgi satırı --- */
+.site-form select {
+  width: 100%;
+  padding: 15px;
+  background: var(--lacivert-orta);
+  color: var(--krem);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.site-form select:focus {
+  border-color: var(--altin);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.storage-info {
+  font-size: 0.85rem;
+  color: var(--soluk);
+}
+
+.create-heading h1 {
+  font-size: 44px;
+  margin-top: 15px;
+  color: var(--krem);
+}
+
+/* --- Müze ve eser sayfaları --- */
+.page,
+.create-museum {
+  min-height: 70vh;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px 70px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--altin);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--altin-acik);
+}
+
+.page-heading {
+  font-size: 1.8rem;
+  color: var(--altin);
+  margin: 44px 0 22px;
+}
+
+.museum-banner-text h1 {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  margin-top: 8px;
+  color: var(--krem);
+}
+
+.museum-actions a,
+.museum-actions button {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.museum-actions a {
+  display: inline-block;
+  padding: 11px 20px;
+  color: var(--altin);
+  border: 2px solid var(--altin);
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.museum-actions a:hover {
+  background: var(--altin);
+  color: var(--lacivert);
+}
+
+/* --- Eser detay sayfası --- */
+.artwork-detail {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.artwork-image {
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--altin-cizgi);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.artwork-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--altin);
+}
+
+.artwork-info h1 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: 8px 0 14px;
+  color: var(--krem);
+}
+
+.artwork-meta {
+  color: var(--soluk);
+  margin-top: 6px;
+}
+
+.artwork-meta a {
+  color: var(--altin);
+}
+
+.artwork-desc {
+  white-space: pre-line;
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 28px 18px 50px;
+  }
+
+  .create-heading h1 {
+    font-size: 34px;
+  }
+
+  .museum-banner-text h1 {
+    font-size: 1.7rem;
+  }
+
+  .artwork-detail {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================================
+   BÖLÜM 6: VERİ VE YEDEK SAYFASI
+   ========================================================= */
+.page-title {
+  font-size: 2.4rem;
+  color: var(--krem);
+  margin-bottom: 10px;
+}
+
+.page-intro {
+  color: var(--soluk);
+  max-width: 700px;
+  margin-bottom: 14px;
+}
+
+.tool-card {
+  background: var(--lacivert-orta);
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+}
+
+.tool-card h2 {
+  font-size: 1.4rem;
+  color: var(--altin);
+  margin-bottom: 10px;
+}
+
+.tool-card p {
+  color: var(--soluk);
+  margin-bottom: 14px;
+}
+
+.tool-card .warning {
+  color: #ffcf7d;
+}
+
+.tool-card button {
+  padding: 12px 22px;
+  background: var(--altin);
+  color: var(--lacivert);
+  border: 2px solid var(--altin);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px 10px 6px 0;
+}
+
+.tool-card button:hover {
+  background: var(--altin-acik);
+  border-color: var(--altin-acik);
+}
+
+.tool-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.tool-card input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: var(--lacivert);
+  color: var(--krem);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.tool-card input[type="file"]::file-selector-button {
+  background: var(--altin);
+  color: var(--lacivert);
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin-right: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.status-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--soluk);
+}
+
+.status-list strong {
+  color: var(--krem);
+}
+
+.problem-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.problem-list li {
+  padding: 10px 14px;
+  background: var(--lacivert);
+  border-left: 3px solid #ffcf7d;
+  border-radius: 4px;
+  color: var(--krem);
+}
+
+.problem-list li.ok {
+  border-left-color: #7ddc9c;
+}
+/* =========================================================
+   BÖLÜM 7: TASARIM KALİTESİ
+   ========================================================= */
+
+/* ===== 1. ANİMASYONLAR ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Sayfa açılırken içerik yumuşakça belirir */
+main {
+  animation: fadeIn 0.45s ease both;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Karşılama alanı sırayla belirir */
+.hero h1 {
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+
+.hero p {
+  animation: fadeUp 0.7s ease 0.25s both;
+}
+
+.hero-buttons {
+  animation: fadeUp 0.7s ease 0.4s both;
+}
+
+/* Kartlar ilk çizimde sırayla belirir */
+.grid.animate > .card,
+.grid.animate > .collection {
+  animation: fadeUp 0.5s ease both;
+}
+
+.grid.animate > :nth-child(2) { animation-delay: 0.06s; }
+.grid.animate > :nth-child(3) { animation-delay: 0.12s; }
+.grid.animate > :nth-child(4) { animation-delay: 0.18s; }
+.grid.animate > :nth-child(5) { animation-delay: 0.24s; }
+.grid.animate > :nth-child(6) { animation-delay: 0.30s; }
+.grid.animate > :nth-child(n+7) { animation-delay: 0.36s; }
+
+/* Aşağı kaydırınca belirenler */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Butona basınca hafifçe küçülür */
+.btn:active,
+.site-form button:active,
+.tool-card button:active,
+.museum-actions a:active,
+.museum-actions button:active,
+.empty-state .empty-action:active {
+  transform: scale(0.97);
+}
+
+/* ===== 2. YÜKLEME: İSKELET VE AÇILIŞ EKRANI ===== */
+img.skeleton {
+  color: transparent;
+  background: linear-gradient(90deg, var(--lacivert-orta) 25%, var(--lacivert-acik) 50%, var(--lacivert-orta) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.artwork-image.skeleton {
+  aspect-ratio: 4 / 3;
+}
+
+.splash {
+  display: none;
+}
+
+.show-splash .splash {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: radial-gradient(circle at 50% 40%, var(--lacivert-orta), var(--lacivert-koyu) 70%);
+  animation: splashOut 0.6s ease 1.5s forwards;
+  cursor: pointer;
+}
+
+.splash-inner {
+  text-align: center;
+  animation: fadeUp 0.8s ease both;
+}
+
+.splash-icon {
+  font-size: 3.4rem;
+}
+
+.splash-title {
+  margin-top: 10px;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 6vw, 2.4rem);
+  letter-spacing: 0.2em;
+  color: var(--altin);
+}
+
+.splash-line {
+  width: 0;
+  height: 2px;
+  margin: 16px auto 0;
+  background: var(--altin);
+  animation: lineGrow 1s ease 0.3s forwards;
+}
+
+.splash-sub {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--soluk);
+}
+
+@keyframes splashOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes lineGrow {
+  to { width: 120px; }
+}
+
+/* ===== 3. BOŞ EKRANLAR ===== */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 44px 24px;
+}
+
+.empty-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.empty-title {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--krem);
+  margin: 0;
+}
+
+.empty-text {
+  max-width: 480px;
+  margin: 0;
+  color: var(--soluk);
+}
+
+.empty-state .empty-action {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 22px;
+  background: var(--altin);
+  color: var(--lacivert);
+  border: 2px solid var(--altin);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.empty-state .empty-action:hover {
+  background: var(--altin-acik);
+  border-color: var(--altin-acik);
+}
+
+/* ===== 4. HATA VE BİLDİRİM MESAJLARI ===== */
+.form-message.error::before {
+  content: "⚠ ";
+}
+
+.form-message.success::before {
+  content: "✓ ";
+}
+
+.site-form :user-invalid {
+  border-color: #ff8a80;
+}
+
+.site-form input::placeholder,
+.site-form textarea::placeholder,
+.search-bar input::placeholder {
+  color: #8f9bb9;
+}
+
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 10px;
+  width: min(92vw, 460px);
+  z-index: 400;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 14px 18px;
+  background: var(--lacivert-orta);
+  color: var(--krem);
+  border: 1px solid var(--cizgi);
+  border-left-width: 4px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: fadeUp 0.35s ease both;
+  pointer-events: auto;
+}
+
+.toast-success {
+  border-left-color: #7ddc9c;
+}
+
+.toast-error {
+  border-left-color: #ff8a80;
+}
+
+.toast-hide {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.noscript {
+  padding: 14px 20px;
+  background: #ffcf7d;
+  color: #07132b;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ===== 5. ERİŞİLEBİLİRLİK ===== */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -70px;
+  z-index: 600;
+  padding: 10px 16px;
+  background: var(--altin);
+  color: var(--lacivert);
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.menu a[aria-current="page"] {
+  color: var(--altin);
+  border-bottom: 2px solid var(--altin);
+}
+
+.create-heading span,
+.museum-label,
+.artwork-label {
+  font-size: 0.78rem;
+}
+
+/* ===== 6. MENÜ DÜĞMESİ (TELEFON) ===== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  background: transparent;
+  border: 2px solid var(--altin-cizgi);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menu-bar {
+  display: block;
+  height: 2px;
+  background: var(--altin);
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== 7. TABLET VE TELEFON ===== */
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 14px 20px;
+  }
+
+  .section {
+    padding: 56px 22px;
+  }
+
+  .create-museum {
+    padding: 70px 6%;
+  }
+
+  .museum-banner {
+    height: 280px;
+  }
+
+  .artwork-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-header nav {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .site-header nav.open {
+    display: block;
+    animation: fadeIn 0.25s ease both;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu a {
+    display: block;
+    padding: 14px 4px;
+    border-top: 1px solid var(--altin-cizgi);
+  }
+
+  .menu a[aria-current="page"] {
+    border-bottom: none;
+  }
+}
+
+/* Dokunmatik ekranlarda büyük dokunma alanları */
+@media (pointer: coarse) {
+  .btn,
+  .museum-actions a,
+  .museum-actions button,
+  .site-form button,
+  .tool-card button,
+  .search-bar button,
+  .empty-state .empty-action {
+    min-height: 44px;
+  }
+
+  .search-bar input,
+  .search-bar select,
+  .site-form input,
+  .site-form select,
+  .site-form textarea {
+    min-height: 48px;
+  }
+
+  .back-link {
+    padding: 8px 0;
+  }
+}
+
+/* Dokunmatik ekranda "üzerine gelme" etkileri takılı kalmasın */
+@media (hover: none) {
+  .card:hover,
+  .collection:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* ===== 8. HAREKETİ AZALT (erişilebilirlik ayarı) ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .splash {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== 9. MÜZE KARTI, VİTRİN VE ALT BİLGİ ===== */
+.card-desc {
+  font-size: 0.92rem;
+  margin-top: 8px;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--altin);
+  transition: transform 0.25s, color 0.25s;
+}
+
+.card:hover .card-link,
+.card:focus-visible .card-link {
+  color: var(--altin-acik);
+  transform: translateX(4px);
+}
+
+#one-cikan,
+#yeni-eserler {
+  padding-bottom: 20px;
+}
+
+.site-footer {
+  padding: 40px 24px 24px;
+  text-align: left;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--altin-cizgi);
+}
+
+.footer-logo {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--altin);
+}
+
+.footer-text {
+  max-width: 340px;
+  margin-top: 8px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+.footer-links a {
+  color: var(--soluk);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--altin);
+}
+
+.footer-copy {
+  max-width: 1100px;
+  margin: 18px auto 0;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    padding: 32px 18px 20px;
+  }
+}

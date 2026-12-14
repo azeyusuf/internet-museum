@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1a3a">
+  <meta name="description" content="INTERNET MUSEUM: kendi dijital müzeni kur, eserlerini sergile.">
+  <title>INTERNET MUSEUM</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Açılış ekranı bu oturumda daha önce gösterilmediyse göster
+    try {
+      if (!sessionStorage.getItem("im_splash")) {
+        document.documentElement.classList.add("show-splash");
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body>
+
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-icon">🏛️</div>
+      <div class="splash-title">INTERNET MUSEUM</div>
+      <div class="splash-line"></div>
+      <div class="splash-sub">Dijital müzeler</div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">Bu site çalışmak için JavaScript'e ihtiyaç duyar. Lütfen tarayıcında JavaScript'i etkinleştir.</p>
+  </noscript>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+
+    <section class="hero">
+      <h1>Kendi müzeni kur, dünyayla paylaş</h1>
+      <p>INTERNET MUSEUM'da eserlerini sergileyebilir, başkalarının müzelerini gezebilir ve ilham alabilirsin.</p>
+      <div class="hero-buttons">
+        <a class="btn" href="#kesfet">Keşfetmeye Başla</a>
+        <a class="btn btn-outline" href="create.html">Müzeni Oluştur</a>
+      </div>
+    </section>
+
+    <section class="section" id="koleksiyonlar">
+      <h2>Öne Çıkan Koleksiyonlar</h2>
+      <div class="grid">
+        <a class="collection" href="#kesfet" data-category="Resim">
+          <div class="thumb">
+            <img src="images/koleksiyon-resim.jpg" alt="Galeri duvarında sergilenen tablolar" loading="lazy">
+          </div>
+          <h3>Resim Sanatı</h3>
+          <p>Tablolar, çizimler ve dijital resimler.</p>
+        </a>
+        <a class="collection" href="#kesfet" data-category="Fotoğraf">
+          <div class="thumb">
+            <img src="images/koleksiyon-fotograf.jpg" alt="Eski bir fotoğraf makinesi" loading="lazy">
+          </div>
+          <h3>Fotoğraf</h3>
+          <p>Anları ölümsüzleştiren kareler.</p>
+        </a>
+        <a class="collection" href="#kesfet" data-category="Tarihî Eser">
+          <div class="thumb">
+            <img src="images/koleksiyon-tarih.jpg" alt="Tarihî eserler" loading="lazy">
+          </div>
+          <h3>Tarihî Eserler</h3>
+          <p>Geçmişten günümüze uzanan parçalar.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="one-cikan" hidden>
+      <h2>Öne Çıkan Müzeler</h2>
+      <div class="grid" id="featuredMuseums"></div>
+    </section>
+
+    <section class="section" id="yeni-eserler" hidden>
+      <h2>Son Eklenen Eserler</h2>
+      <div class="grid" id="latestArtworks"></div>
+    </section>
+
+    <section class="section" id="kesfet">
+      <h2>Keşfet</h2>
+
+      <div class="search-bar">
+        <input type="search" id="searchInput" placeholder="Müze veya eser ara..." aria-label="Müze veya eser ara">
+        <select id="categoryFilter" aria-label="Kategoriye göre filtrele">
+          <option value="">Tüm kategoriler</option>
+        </select>
+        <button type="button" id="clearFilters">Temizle</button>
+      </div>
+
+      <p class="result-info" id="resultInfo" role="status" aria-live="polite"></p>
+
+      <h3 class="subhead">Müzeler</h3>
+      <div class="grid" id="museumGrid"></div>
+
+      <h3 class="subhead">Eserler</h3>
+      <div class="grid" id="artworkGrid"></div>
+    </section>
+
+    <section class="section" id="hakkinda">
+      <h2>Hakkında</h2>
+      <p class="about-text">INTERNET MUSEUM, herkesin kendi dijital müzesini kurabilmesi için geliştirilen bir öğrenci projesidir.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
